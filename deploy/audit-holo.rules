@@ -1,0 +1,4 @@
+## Linux auditd rule for HOLO Guardian (real-time exec visibility; catches short-lived processes)
+## Install: sudo cp deploy/audit-holo.rules /etc/audit/rules.d/holo.rules && sudo augenrules --load
+-a always,exit -F arch=b64 -S execve -k holo_exec
+-a always,exit -F arch=b32 -S execve -k holo_exec

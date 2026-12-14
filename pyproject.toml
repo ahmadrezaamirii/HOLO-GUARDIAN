@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holo-guardian"
+version = "0.9.0"
+description = "Local-first, rules-first, policy-gated AI-assisted endpoint security agent"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "HOLO Guardian authors", email = "ahmadrezaamiricontact@gmail.com"}]
+requires-python = ">=3.10"
+dependencies = ["psutil>=5.9.0", "PyYAML>=6.0", "requests>=2.28.0"]
+
+[project.optional-dependencies]
+realtime = ["watchdog>=4.0.0"]
+yara = ["yara-python>=4.5.0"]
+desktop = ["plyer>=2.1.0"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+holo = "guardian.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["guardian*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

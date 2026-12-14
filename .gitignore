@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+# runtime state: contains command lines, auth log lines, hostnames
+data/
+config/secrets.env
+config/*.tmp
+samples/
+*.egg-info/
+.ruff_cache/

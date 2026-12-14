@@ -1,0 +1,26 @@
+# /etc/systemd/system/holo-guardian.service
+# Install:  sudo cp -r . /opt/holo-guardian && sudo python3 -m venv /opt/holo-guardian/.venv \
+#           && sudo /opt/holo-guardian/.venv/bin/pip install -r /opt/holo-guardian/requirements.txt
+# Enable:   sudo systemctl daemon-reload && sudo systemctl enable --now holo-guardian
+# Mode stays alert_only unless you change config.yaml. Running as root is only needed for
+# full socket/process visibility, firewall actions and reading /var/log/auth.log.
+[Unit]
+Description=HOLO Guardian endpoint security agent
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/holo-guardian
+ExecStart=/opt/holo-guardian/.venv/bin/python /opt/holo-guardian/holo start
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectHome=read-only
+ProtectSystem=strict
+ReadWritePaths=/opt/holo-guardian/data /opt/holo-guardian/config /var/lib/holo-guardian
+PrivateTmp=no
+# Optional: keep secrets out of config.yaml (also supported via config/secrets.env)
+# EnvironmentFile=-/etc/holo-guardian.env
+
+[Install]
+WantedBy=multi-user.target

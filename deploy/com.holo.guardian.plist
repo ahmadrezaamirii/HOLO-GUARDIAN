@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS launchd daemon. Install (as root):
+       sudo cp -R . /usr/local/holo-guardian && cd /usr/local/holo-guardian
+       sudo python3 -m venv .venv && sudo .venv/bin/pip install -r requirements.txt
+       sudo cp deploy/com.holo.guardian.plist /Library/LaunchDaemons/
+       sudo launchctl bootstrap system /Library/LaunchDaemons/com.holo.guardian.plist
+     Optional IP blocking (pf): add this line to /etc/pf.conf, then `sudo pfctl -f /etc/pf.conf -e`:
+       anchor "holo-guardian"
+     Grant Full Disk Access to the python binary for complete unified-log / file visibility. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.holo.guardian</string>
+  <key>ProgramArguments</key><array>
+    <string>/usr/local/holo-guardian/.venv/bin/python</string>
+    <string>/usr/local/holo-guardian/holo</string><string>start</string></array>
+  <key>WorkingDirectory</key><string>/usr/local/holo-guardian</string>
+  <key>RunAtLoad</key><true/><key>KeepAlive</key><true/>
+  <key>StandardErrorPath</key><string>/usr/local/holo-guardian/data/launchd.err</string>
+</dict></plist>

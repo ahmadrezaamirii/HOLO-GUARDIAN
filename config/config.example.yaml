@@ -1,0 +1,95 @@
+# HOLO Guardian example config (generated from defaults). Copy to config/config.yaml.
+# Secrets (API keys, bot token) go in config/secrets.env via `holo setting`, never here.
+agent:
+  name: holo-guardian
+  interval_seconds: 5
+  mode: alert_only
+  db_path: data/guardian.db
+  retention_days: 14
+  tool_check_interval_seconds: 300
+ai:
+  enabled: true
+  provider: none
+  model: qwen2.5:7b
+  endpoint: http://127.0.0.1:11434
+  api_key_env: HOLO_AI_API_KEY
+  timeout_seconds: 30
+  max_calls_per_minute: 10
+  failure_threshold: 3
+  cooldown_seconds: 300
+  context_events: 6
+telemetry:
+  processes: true
+  network: true
+  auth_logs: true
+  files: true
+  security_tools: true
+  persistence: true
+  auditd: true
+  os_alerts: true
+  realtime_fim: false
+  watched_paths:
+  - auto
+  file_extensions:
+  - auto
+detection:
+  high_risk_score: 80
+  medium_risk_score: 50
+  baseline_learning: true
+  baseline_min_observations: 20
+  correlation_window_seconds: 120
+  auth_window_seconds: 3600
+  warmup_score: 0
+  allow_list:
+    process_names: []
+    exe_paths: []
+    remote_hosts: []
+incidents:
+  window_seconds: 600
+response:
+  allow_network_block: false
+  allow_process_terminate: false
+  allow_quarantine: false
+  quarantine_dir: null
+  prefer_quarantine_on_malware: false
+  allow_private_network_block: false
+  allow_system_path_quarantine: false
+  allow_autonomous_without_ai: false
+  protected_hosts: []
+malware_scan:
+  enabled: true
+  clamav: auto
+  yara: auto
+  defender: auto
+  signature_check: true
+  yara_rules_dir: rules
+  max_file_size_mb: 50
+  timeout_seconds: 60
+  yara_timeout_seconds: 20
+reputation:
+  enabled: false
+  providers:
+  - virustotal
+  virustotal_key_env: VT_API_KEY
+  malwarebazaar_key_env: MB_API_KEY
+  timeout_seconds: 8
+  min_engines: 3
+  max_per_minute: 4
+  max_per_day: 450
+notify:
+  desktop: true
+  cooldown_seconds: 300
+  max_per_minute: 6
+  telegram:
+    enabled: false
+    bot_token: ''
+    bot_token_env: HOLO_TELEGRAM_BOT_TOKEN
+    chat_id: ''
+    timeout_seconds: 15
+    proxy: ''
+    interactive: true
+chat:
+  max_steps: 6
+  max_calls_per_minute: 30
+  history_messages: 12
+  scan_max_files: 25
