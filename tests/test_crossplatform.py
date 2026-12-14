@@ -1,4 +1,5 @@
 """Cross-platform parsers, detection rules, online reputation and the local->online scan order."""
+import os
 import types
 
 import pytest
@@ -42,6 +43,7 @@ def test_auditd_cursor_filters_overlap():
     assert auditd._after_cursor(g[1], "1710000000.123:456") and not auditd._after_cursor(g[0], "1710000000.123:456")
 
 
+@pytest.mark.skipif(os.name == "nt", reason="auditd is Linux-only")
 def test_auditd_first_run_does_not_replay_history(tmp_path, monkeypatch):
     mem = Memory(str(tmp_path / "a.db"))
     monkeypatch.setattr(auditd, "which", lambda n: "/usr/sbin/ausearch")

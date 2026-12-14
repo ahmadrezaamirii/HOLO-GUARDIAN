@@ -127,7 +127,7 @@ def default_watch_paths() -> list[str]:
     elif system == "darwin":
         cand += ["/private/tmp", "/Users/Shared", home / "Library/LaunchAgents"]
     else:
-        cand += ["/tmp", "/var/tmp", "/dev/shm"]
+        cand += ["/tmp", "/var/tmp", "/dev/shm"]  # nosec B108 - watch list, not file creation
     out, seen = [], set()
     for c in cand:
         s = str(c)

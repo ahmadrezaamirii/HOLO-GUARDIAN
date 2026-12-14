@@ -1,10 +1,10 @@
-# HOLO Guardian v0.9.0
+# HOLO Guardian v0.9.1
 
 Cross-platform (Linux · macOS · Windows) defensive endpoint-security agent. **Rules-first, policy-gated**: local
 scanners and deterministic rules decide; an optional AI explains; a fail-closed policy engine decides what may happen.
 Default mode is `alert_only` – nothing destructive happens unless you enable it.
 
-See `ARCHITECTURE.md` for the full pipeline, `REPORT-v0.9.0.md` for the final report and verified status, `TESTING.md` for the acceptance checklist, `CHANGELOG.md` for changes.
+See `ARCHITECTURE.md` for the full pipeline, `REPORT-v0.9.1.md` for the final report and verified status, `TESTING.md` for the acceptance checklist, `CHANGELOG.md` for changes.
 
 ## Install
 **Quick (installed service):** Linux/macOS `sudo ./install.sh` · Windows (elevated PowerShell) `.\deploy\install-windows.ps1`. Then follow `TESTING.md`.

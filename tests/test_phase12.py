@@ -24,6 +24,7 @@ def test_network_baseline_excludes_ephemeral_local_port():
 def test_auth_collector_is_incremental(tmp_path, monkeypatch):
     log=tmp_path/'auth.log'; log.write_text('Failed password for root from 10.0.0.8 port 22 ssh2\n')
     monkeypatch.setattr(auth_collector,'LOG_CANDIDATES',[str(log)])
+    monkeypatch.setattr(auth_collector,'os_name',lambda:'linux')   # this test covers the Linux file collector
     mem=Memory(str(tmp_path/'db.sqlite'))
     first=auth_collector.collect_auth_events(mem)
     second=auth_collector.collect_auth_events(mem)

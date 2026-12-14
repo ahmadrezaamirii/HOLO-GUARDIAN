@@ -40,7 +40,8 @@ def test_secrets_are_scrubbed_before_hitting_the_database(tmp_path):
                                                           "cmdline": ["curl", "--token=SECRET123", "http://x"]})
     mem.add_event(e)
     assert "SECRET123" not in json.dumps(mem.recent(1))
-    assert (os.stat(tmp_path / "d.db").st_mode & 0o777) == 0o600
+    if os.name != "nt":   # Windows has no POSIX mode bits (harden_path uses icacls there)
+        assert (os.stat(tmp_path / "d.db").st_mode & 0o777) == 0o600
 
 
 # ── policy / response ────────────────────────────────────────────────────
@@ -180,6 +181,7 @@ def test_retention_prunes_old_low_events(tmp_path):
 # ── collectors ───────────────────────────────────────────────────────────
 def test_auth_collector_never_splits_a_line(tmp_path, monkeypatch):
     log = tmp_path / "auth.log"; monkeypatch.setattr(auth, "LOG_CANDIDATES", [str(log)])
+    monkeypatch.setattr(auth, "os_name", lambda: "linux")   # Linux file collector under test
     mem = Memory(str(tmp_path / "m.db"))
     line = "Failed password for root from 10.0.0.8 port 22 ssh2\n"
     log.write_text(line)
@@ -195,6 +197,7 @@ def test_auth_collector_never_splits_a_line(tmp_path, monkeypatch):
 
 def test_auth_collector_falls_through_on_permission_error(tmp_path, monkeypatch):
     monkeypatch.setattr(auth, "LOG_CANDIDATES", [str(tmp_path / "nope.log")])
+    monkeypatch.setattr(auth, "os_name", lambda: "linux")
     monkeypatch.setattr(auth, "_collect_journal", lambda m: (_ for _ in ()).throw(OSError("no journal")))
     assert auth.collect_auth_events(None) == [] and auth.LAST_STATUS["source"] is None
 
@@ -263,6 +266,7 @@ def test_quarantine_refuses_symlink_and_system_paths(tmp_path):
     assert quarantine_file("/etc/hostname", quarantine_root=str(tmp_path / "q"))["ok"] is False
 
 
+@pytest.mark.skipif(os.name == "nt", reason="POSIX mode bits")
 def test_quarantine_restore_keeps_permissions(tmp_path):
     f = tmp_path / "s.sh"; f.write_text("x"); f.chmod(0o755)
     r = quarantine_file(str(f), quarantine_root=str(tmp_path / "q"))
@@ -315,6 +319,7 @@ def test_config_validation_and_atomic_save(tmp_path):
     save_config(cfg, str(p)); assert "_warnings" not in p.read_text() and not list(p.parent.glob("*.tmp"))
 
 
+@pytest.mark.skipif(os.name == "nt", reason="POSIX mode bits")
 def test_secrets_persist_with_private_permissions(tmp_path, monkeypatch):
     from guardian.secrets import load_secrets, set_secret
     cfgp = str(tmp_path / "config" / "config.yaml")
@@ -418,7 +423,7 @@ def test_restore_refuses_protected_path(tmp_path):
     # Tamper metadata to point at /bin/something
     meta_path = Path(result["quarantined_path"] + ".holo-meta.json")
     meta = json.loads(meta_path.read_text())
-    meta["original_path"] = "/bin/ls"
+    meta["original_path"] = r"C:\Windows\System32\cmd.exe" if os.name == "nt" else "/bin/ls"
     meta_path.write_text(json.dumps(meta))
     restored = restore_quarantined(result["quarantined_path"])
     assert restored["ok"] is False

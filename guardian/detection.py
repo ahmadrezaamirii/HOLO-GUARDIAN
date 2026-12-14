@@ -59,7 +59,7 @@ SUSPICIOUS_PROCESS_NAMES = {"mimikatz", "procdump", "psexec", "psexec64", "paexe
 SHELLS = {"sh", "bash", "dash", "zsh", "ksh", "fish", "cmd.exe", "powershell.exe", "pwsh", "pwsh.exe", "osascript"}
 NETWORK_SERVICES = {"nginx", "apache2", "httpd", "php-fpm", "php-fpm8", "tomcat", "java", "node", "uwsgi",
                     "gunicorn", "mysqld", "postgres", "redis-server", "w3wp.exe"}
-TEMP_PATHS = ("/tmp/", "/dev/shm/", "/var/tmp/", "/private/tmp/", "/private/var/tmp/", "/users/shared/")
+TEMP_PATHS = ("/tmp/", "/dev/shm/", "/var/tmp/", "/private/tmp/", "/private/var/tmp/", "/users/shared/")  # nosec B108 - names paths to flag, creates nothing
 WIN_TEMP_MARKERS = ("\\appdata\\local\\temp\\", "\\windows\\temp\\", "\\users\\public\\",
                     "\\appdata\\roaming\\", "\\programdata\\")
 RISKY_FILE_EXT = (".sh", ".py", ".elf", ".bin", ".out", ".so", ".exe", ".dll", ".ps1", ".bat", ".cmd", ".vbs", ".vbe",
@@ -67,7 +67,7 @@ RISKY_FILE_EXT = (".sh", ".py", ".elf", ".bin", ".out", ".so", ".exe", ".dll", "
                   ".dylib", ".scpt", ".appimage")
 SYSTEM_BIN_PATHS = ("/usr/bin/", "/usr/sbin/", "/bin/", "/sbin/")
 COMMON_LISTEN_PORTS = (3000, 5000, 8000, 8080, 8443)
-WILDCARD_HOSTS = ("0.0.0.0", "::", "")
+WILDCARD_HOSTS = ("0.0.0.0", "::", "")  # nosec B104 - matches listeners, binds nothing
 
 
 def _severity(score, cfg=None):

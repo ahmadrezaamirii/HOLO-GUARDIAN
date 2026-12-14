@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.1
+- CI fixes from the first real GitHub run (Ubuntu passed; macOS and Windows failed): tests that exercise the Linux auth/auditd
+  collectors now pin the platform; POSIX permission-bit assertions are skipped on Windows (there `harden_path` uses icacls);
+  Windows-path variants for the protected-path and self-exclude tests. Product code unchanged except `# nosec` notes on three
+  constant path/address lists that bandit flagged (B108/B104; nothing is created or bound there).
+- Still failing in CI after this: see the next release notes (bandit findings were being collected).
+
 ## 0.9.0 (publication candidate)
 - Added MIT `LICENSE`, vulnerability-reporting contact and intended-use statement in `SECURITY.md`, license metadata in `pyproject.toml`.
 - No behaviour change versus 0.8.1. Windows remains untested on real machines; run the GitHub CI matrix before a public release.
