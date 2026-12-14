@@ -36,7 +36,7 @@ def parse_events(xml_text: str) -> list[dict]:
     if re.search(r"<!(DOCTYPE|ENTITY)", xml_text, re.I):   # no legitimate event log contains a DTD: refuse entity tricks
         return []
     try:
-        root = ET.fromstring("<Events>" + re.sub(r"<\?xml[^>]*\?>", "", xml_text) + "</Events>")  # noqa: S314 - DTD/entities rejected above
+        root = ET.fromstring("<Events>" + re.sub(r"<\?xml[^>]*\?>", "", xml_text) + "</Events>")  # noqa: S314  # nosec B314 - DTD/entities rejected above
     except ET.ParseError:
         return []
     out = []

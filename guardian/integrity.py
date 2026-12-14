@@ -57,7 +57,7 @@ def _digest(files: dict) -> str:
 
 
 def baseline_path(base: Path) -> Path:
-    return data_dir() / f"integrity-{hashlib.sha1(str(base.resolve()).encode()).hexdigest()[:10]}.json"  # noqa: S324 - not security relevant
+    return data_dir() / f"integrity-{hashlib.sha1(str(base.resolve()).encode(), usedforsecurity=False).hexdigest()[:10]}.json"
 
 
 def _config_sha(base: Path, config_path: str | Path | None) -> str | None:

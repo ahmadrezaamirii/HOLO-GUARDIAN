@@ -1,11 +1,15 @@
 # Changelog
 
+## 0.9.2
+- CI (second run): bandit findings fixed - SHA-1 used only to name a baseline file now passes `usedforsecurity=False` (B324, was High);
+  `# nosec` reasons on constant-column SQL (B608) and DTD-rejected XML parsing (B314). ruff's `# noqa` is not seen by bandit, hence the
+  separate markers. Windows self-skip test uses a portable absolute path.
+
 ## 0.9.1
 - CI fixes from the first real GitHub run (Ubuntu passed; macOS and Windows failed): tests that exercise the Linux auth/auditd
   collectors now pin the platform; POSIX permission-bit assertions are skipped on Windows (there `harden_path` uses icacls);
   Windows-path variants for the protected-path and self-exclude tests. Product code unchanged except `# nosec` notes on three
   constant path/address lists that bandit flagged (B108/B104; nothing is created or bound there).
-- Still failing in CI after this: see the next release notes (bandit findings were being collected).
 
 ## 0.9.0 (publication candidate)
 - Added MIT `LICENSE`, vulnerability-reporting contact and intended-use statement in `SECURITY.md`, license metadata in `pyproject.toml`.

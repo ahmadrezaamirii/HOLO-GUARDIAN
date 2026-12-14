@@ -242,20 +242,20 @@ class Memory:
 
     def recent(self, limit: int = 20) -> list[dict]:
         with self._lock:
-            cur = self.conn.execute(f"SELECT {self._COLS} FROM events ORDER BY timestamp DESC LIMIT ?", (limit,))  # noqa: S608
+            cur = self.conn.execute(f"SELECT {self._COLS} FROM events ORDER BY timestamp DESC LIMIT ?", (limit,))  # noqa: S608  # nosec B608 - constant column list, values are bound parameters
             return [self._row(r) for r in cur.fetchall()]
 
     def events_since(self, since_iso: str, limit: int = 5000) -> list[dict]:
         """All events newer than `since_iso` (time based, not count based)."""
         with self._lock:
             cur = self.conn.execute(
-                f"SELECT {self._COLS} FROM events WHERE timestamp>=? ORDER BY timestamp DESC LIMIT ?",  # noqa: S608
+                f"SELECT {self._COLS} FROM events WHERE timestamp>=? ORDER BY timestamp DESC LIMIT ?",  # noqa: S608  # nosec B608 - constant column list, values are bound parameters
                 (since_iso, limit))
             return [self._row(r) for r in cur.fetchall()]
 
     def get_event(self, event_id: str) -> dict | None:
         with self._lock:
-            r = self.conn.execute(f"SELECT {self._COLS} FROM events WHERE event_id=?", (event_id,)).fetchone()  # noqa: S608
+            r = self.conn.execute(f"SELECT {self._COLS} FROM events WHERE event_id=?", (event_id,)).fetchone()  # noqa: S608  # nosec B608 - constant column list, values are bound parameters
             return self._row(r) if r else None
 
     def prune(self, retention_days: int = 14) -> int:

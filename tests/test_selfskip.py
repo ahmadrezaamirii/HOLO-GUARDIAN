@@ -1,6 +1,4 @@
 """The agent must not flag its own rules/tests (false-positive regression seen on a real Mac)."""
-from pathlib import Path
-
 from guardian.agent import GuardianAgent
 from guardian.collectors.files import collect_files
 from guardian.config import load_config
@@ -10,11 +8,12 @@ from guardian.db import Memory
 def test_agent_skips_its_own_folder_and_custom_paths(tmp_path):
     cfg = load_config("/nonexistent/config/c.yaml", resolve=False)
     cfg["_base_dir"] = str(tmp_path / "holo")
-    cfg["telemetry"]["exclude_paths"] = ["extra", "/abs/dir"]
+    elsewhere = str(tmp_path / "elsewhere")   # absolute on every OS
+    cfg["telemetry"]["exclude_paths"] = ["extra", elsewhere]
     cfg["notify"]["desktop"] = False
     a = GuardianAgent(cfg, Memory(str(tmp_path / "a.db")))
     skip = a._skip_dirs()
-    assert str(tmp_path / "holo") in skip and str(tmp_path / "holo" / "extra") in skip and str(Path("/abs/dir").resolve()) in skip
+    assert str(tmp_path / "holo") in skip and str(tmp_path / "holo" / "extra") in skip and elsewhere in skip
     cfg["telemetry"]["exclude_self"] = False
     assert str(tmp_path / "holo") not in a._skip_dirs()
 
